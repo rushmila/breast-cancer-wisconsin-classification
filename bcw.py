@@ -271,12 +271,12 @@ def save_observation_trajectory(X_idx, df, actual_y, output_folder='output_obs',
     sample_df = df[df['X_idx'] == X_idx]
     actual = actual_y[X_idx]
 
-    plt.figure(figsize=(10, 6))
+    plt.figure(figsize=(12, 6))
 
     # Group by seed and plot the trajectory for each seed
     for seed, group in sample_df.groupby('seed'):
         group_sorted = group.sort_values('iteration')
-        plt.plot(group_sorted['iteration'], group_sorted['probability_class_1'], alpha=0.8)
+        plt.plot(group_sorted['iteration'], group_sorted['probability_class_1'], alpha=0.2, linewidth=0.7)
 
     plt.title(f'Model: {model_name} | Observation#{X_idx} | Actual Class: {actual}')
     plt.xlabel('Iterations')
@@ -299,7 +299,7 @@ def save_observation_trajectory(X_idx, df, actual_y, output_folder='output_obs',
 def plot_trajectory(trajectory_df, y, model_name):
     n = trajectory_df["X_idx"].nunique()
     output_folder = model_name+"_"+"output"
-    step = 9
+    step = 1
     indices = range(0, n, step)
 
     print(f"Saving every {step}th {model_name} plot ({len(indices)} of {n} observations) to '{output_folder}'...")
